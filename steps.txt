@@ -1,0 +1,37 @@
+hadoop version
+
+mkdir bda
+
+cd bda
+
+pwd
+
+nano WordCount.java
+
+nano input.txt
+
+start-dfs.sh
+
+start-yarn.sh
+
+jps
+
+hdfs dfs -mkdir /input
+
+hdfs dfs -ls /
+
+hdfs dfs -put input.txt /input
+
+hdfs dfs -ls /input
+
+javac --release 8 -cp $(hadoop classpath) -d wordcount_classes WordCount.java
+
+ls wordcount_classes
+
+hdfs dfs -rm -r /output
+
+jar -cvf wordcount.jar -C wordcount_classes/ .
+
+hadoop jar wordcount.jar WordCount /input /output
+
+hdfs dfs -cat /output/part-r-00000

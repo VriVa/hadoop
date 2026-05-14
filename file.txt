@@ -1,0 +1,53 @@
+BDA COMMANDS AND CODE
+Hadoop commands:
+
+1)Start hadoop-
+ start-dfs.sh - start hdfs
+ start-yarn.sh - yet another resource navigator
+ResourceManager → manages cluster resources
+NodeManager → runs tasks on worker nodes
+
+2) Check Services- 
+jps
+
+3) Create input file - 
+nano input.txt
+
+4)Create HDFS Input Folder - 
+hdfs dfs -mkdir /input
+
+5) Remove Old Input File - 
+hdfs dfs -rm /input/input.txt
+
+6) Upload input files to HDFS - 
+hdfs dfs -put input.txt /input
+
+7) Compile java program - 
+javac –release 8 -cp $(hadoop classpath) -d wordcount-classes WordCount.java
+
+8)Create Jar Program-  
+jar -cvf wordcount.jar -C wordcount_classes/ .
+
+9) Remove Old Output Folder -  
+hdfs dfs -rm -r /output
+
+10) Run MapReduce - 
+hadoop jar wordcount.jar WordCount /input /output
+
+11) View Output - 
+hdfs dfs -cat /output/part-r-00000
+
+12) Hadoop version 
+hadoop version
+
+13) Stop Hadoop-
+stop-yarn.sh
+stop-dfs.sh
+
+
+
+
+
+
+
+
